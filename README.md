@@ -15,16 +15,15 @@ java -cp out PetriTests
 ![Tests](docs/screenshots/tests.png)
 
 ## 4. Questions
-**Why is there no setter for species, energy and generation?**
-A microbe's `species` is a permanent biological trait fixed at creation (`final`), so external code should not be able to change it. `energy` and `generation` represent internal lifecycle state that must only change through controlled simulation rules (`eat()`, `live()`, and `divide()`). Omitting setters for them prevents outside code from reviving dead microbes, bypassing energy bounds, or faking generation numbers.
+Why is there no setter for species, energy and generation?
+A microbe's species never changes after creation, so it is final. Energy and generation track the microbe's internal state and should only update through simulation methods (eat(), live(), and divide()). Leaving out setters stops outside code from faking generations or bringing dead microbes back to life.
 
-**Why does tick() save before?**
-Saving `int before = count` captures the exact number of microbes present at the start of the tick. Inside the division loop, `add(daughter)` increments `count` as newborn microbes are placed into the array, so iterating up to `count` would process newly added cells in the same tick. Even though a daughter (`energy <= 50`) cannot divide immediately, saving `before` avoids redundant `divide()` calls on newborns and ensures only pre-existing microbes act during the current tick.
+Why does tick() save before?
+Saving int before = count freezes the number of microbes that existed when the tick started. Because add(daughter) increases count during the loop, using before ensures only existing microbes are processed in the current tick and skips newborn cells.
 
-**One bug I met and how I fixed it**
-In `Microbe.eat(int food)`, checking `if (energy + food > 100)` caused an integer overflow when a huge value like `Integer.MAX_VALUE` was passed, wrapping the sum to a negative number and failing to cap energy at 100. I fixed this by rewriting the check as `if (food >= 100 - energy)`, which avoids addition overflow completely.
+One bug I met and how I fixed it
+In Microbe.eat(int food), checking if (energy + food > 100) caused an integer overflow when passing a huge number like Integer.MAX_VALUE, turning the sum negative and breaking the 100-energy cap. I fixed it by changing the check to if (food >= 100 - energy), which avoids overflow completely.
 
-## 5. AI use
 ## 5. Use of AI
 - **Gemini**: Used to clarify the specific requirements of the assignment.
 - **Claude**: 
