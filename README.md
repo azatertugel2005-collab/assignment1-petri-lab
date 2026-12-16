@@ -27,7 +27,7 @@ In Microbe.eat(int food), checking if (energy + food > 100) caused an integer ov
 ## 5. Use of AI
 - **Gemini**: Used to clarify the specific requirements of the assignment.
 - **Claude**: 
-  - Explained the core of the assignment and the fundamentals of Java (my prior experience was in C++), providing examples distinct from the code in the assignment itself;
-  - Reviewed my `Microbe`, `PetriDish`, and `PetriTests` classes—no errors were found;
-  - Generated PlantUML code for the class diagram (`docs/classes.png`) based on my classes;
-  - Assisted with Git commands, the `.gitignore` file, and the structure of the `README`, as well as drafting this section.
+  Explained the essence of the assignment and the fundamentals of the Java language, using examples from the assignment's own code;
+Reviewed my `Microbe`, `PetriDish`, and `PetriTests` classes;
+Generated PlantUML code for a class diagram (docs/classes.png) based on my classes;
+Provided assistance with Git commands, the `.gitignore` file, and the structure of the `README` file.
