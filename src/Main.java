@@ -3,20 +3,20 @@ public class Main {
         PetriDish dish = new PetriDish("Dish A", 12);
 
         Microbe invalid = new Microbe("", "E.coli", 500, -3);
-        System.out.println("Invalid input microbe -> " + invalid);
+        System.out.println("Invalid input microbe" + invalid);
         dish.add(invalid);
 
         dish.add(new Microbe("Azat", "E.coli", 85, 1.0));
-        dish.add(new Microbe("Bob", "E.coli", 90, 1.5));
-        dish.add(new Microbe("Tiny", "Bacillus", 65, 0.5));
+        dish.add(new Microbe("Dias", "E.coli", 90, 1.5));
+        dish.add(new Microbe("Asyl", "Bacillus", 65, 0.5));
         dish.add(new Microbe("Giant", "Bacillus", 35, 3.0));
-        dish.add(new Microbe("Nova", "E.coli", 75, 1.2));
+        dish.add(new Microbe("Zako", "E.coli", 75, 1.2));
 
-        System.out.println("\n--- Initial State ---");
+        System.out.println("\n Initial State ");
         dish.printReport();
 
         for (int t = 1; t <= 9; t++) {
-            System.out.println("\n=== Step " + t + " ===");
+            System.out.println("\n Step " + t + " ===");
             if (t <= 2) {
                 dish.feedAll(15);
             }
@@ -34,7 +34,7 @@ public class Main {
             }
         }
 
-        System.out.println("\n--- Final Summary ---");
+        System.out.println("\n Final Summary ");
         System.out.println(dish);
         System.out.println("Strongest: " + dish.strongest());
         System.out.printf("Average energy: %.1f%n", dish.averageEnergy());
