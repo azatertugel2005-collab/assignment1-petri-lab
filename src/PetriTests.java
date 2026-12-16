@@ -13,7 +13,6 @@ public class PetriTests {
     }
 
     public static void main(String[] args) {
-        // --- Normal cases (обычные случаи) ---
         Microbe m1 = new Microbe("Alpha", "E.coli", 60, 1.5);
         check("normal: constructor sets fields",
                 m1.getName().equals("Alpha") && m1.getSpecies().equals("E.coli")
@@ -36,7 +35,7 @@ public class PetriTests {
         check("normal: dish tracks count and averageEnergy",
                 dish.getCount() == 2 && Math.abs(dish.averageEnergy() - 42.0) < 0.001);
 
-        // --- Boundary cases (граничные случаи) ---
+        //Boundary cases
         Microbe zeroEnergy = new Microbe("Zero", "Bacillus", 0, 0.5);
         check("boundary: energy 0 is valid and alive before live()",
                 zeroEnergy.getEnergy() == 0 && zeroEnergy.isAlive() && zeroEnergy.getSize() == 0.5);
@@ -54,7 +53,7 @@ public class PetriTests {
         check("boundary: energy 79 cannot divide",
                 !belowDivide.canDivide() && belowDivide.divide() == null);
 
-        // --- Invalid cases (невалидные случаи) ---
+        //Invalid cases
         Microbe invalid = new Microbe("   ", null, -10, Double.NaN);
         check("invalid: defaults applied for blank name, null species, negative energy, NaN size",
                 invalid.getName().equals("microbe") && invalid.getSpecies().equals("unknown")
