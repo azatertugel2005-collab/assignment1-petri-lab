@@ -17,6 +17,16 @@ public class PetriDish {
         this.tickNumber = 0;
     }
 
+    public Microbe weakest(){
+        microbe weakest = null;
+        for(microbe m : microbe()){
+            if(m != null; && m.isAlive()){
+                if(weakest == null || m.energy){
+                    weakest = m;
+                }
+            }   return m;
+    }
+
     public String getLabel() {
         return label;
     }
