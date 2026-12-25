@@ -14,7 +14,12 @@ public class Main {
 
         System.out.println("\n Initial State ");
         dish.printReport();
-
+        PetriDish dish = new PetriDish();
+        dish.add(new Microbe("a" , 70));
+        dish.add(new Microbe("b" , 30));
+        dish.add(new Microbe("c" , 30));
+        system.out.println(dish.weakest().get.Name);
+        
         for (int t = 1; t <= 9; t++) {
             System.out.println("\n Step " + t + " ===");
             if (t <= 2) {
